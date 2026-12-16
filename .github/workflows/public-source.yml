@@ -13,7 +13,7 @@ concurrency:
 jobs:
   verify:
     if: github.repository == 'Armand3743/Ultimate-Migaku-Exporter' && github.event.repository.private == false
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
