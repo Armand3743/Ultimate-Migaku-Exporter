@@ -7,7 +7,7 @@
 Export your Migaku Memory decks to Anki, take your vocabulary with you, and make the most of your immersion.
 
 ![Version](https://img.shields.io/badge/version-1.0.0-ff773b?style=flat-square)
-![Userscript](https://img.shields.io/badge/userscript-coming%20soon-e91650?style=flat-square)
+![Userscript](https://img.shields.io/badge/userscript-v1.0.0-e91650?style=flat-square)
 ![Desktop and mobile](https://img.shields.io/badge/desktop%20%26%20mobile-8b5cf6?style=flat-square)
 ![Community edition](https://img.shields.io/badge/community%20edition-free-2ea043?style=flat-square)
 
@@ -20,7 +20,7 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 
 </div>
 
-> **Pre-launch preview:** v1.0.0 is being prepared for release. Public downloads and a project-wide license are not yet available. All current community-edition export features are free. Chrome and Firefox store extensions are coming soon.
+> **v1.0.0 — private launch:** The first stable userscript release is prepared for authorized testing. This repository remains private pending licensing clearance and public launch approval. All current community-edition export features are free. Chrome and Firefox store extensions are coming soon.
 
 ---
 
@@ -46,16 +46,14 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 | 🎨 | **Appearance** | Dark, Light and System themes, responsive layouts and remembered preferences. |
 | 💾 | **Local persistence** | Keep export history, preferences and frequency lists locally when browser storage permits. |
 | ✅ | **Ready notification** | A short notification confirms that UME has successfully loaded. |
-| 🔔 | **Userscript updates** | Standard userscript-manager update metadata targets the stable release after publication. |
+| 🔔 | **Userscript updates** | Standard userscript-manager update metadata targets the stable release; public automatic updates require public access. |
 | 💖 | **Donator badge** | Optional signed supporter codes unlock a cosmetic emblem with a thank-you tooltip. |
 
 ## 📦 Installation
 
-### Userscript — coming soon
+### Userscript — v1.0.0
 
-The first public release will be a userscript for compatible desktop and mobile browsers.
-
-Once released:
+The first stable release is a userscript for compatible desktop and mobile browsers. Downloads are restricted to authorized repository users until public launch.
 
 1. Install a compatible userscript manager, such as Violentmonkey or Tampermonkey.
 2. Open the `.user.js` download from [GitHub Releases](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases) and confirm installation, or paste the identical TXT source into a new script.
@@ -235,7 +233,7 @@ The badge is optional and all current export features work without one. Supporte
 
 ## 📄 License & release status
 
-The project-wide license is pending review. Third-party components have their own rights and notices. No public redistribution license is granted yet. Public downloads will be enabled once licensing and release checks are complete.
+The project-wide license is pending review. Third-party components have their own rights and notices. No public redistribution license is granted yet. The v1.0.0 release remains private until applicable third-party rights, licensing and release checks are resolved.
 
 UME is unofficial and not affiliated with or endorsed by Migaku. Verify exported data before relying on it; this is not a full account backup or restoration system.
 

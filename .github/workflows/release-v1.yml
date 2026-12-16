@@ -1,0 +1,39 @@
+name: Publish v1.0.0 private release
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/release-v1.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: private-v1-release
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.event.repository.private == true
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Verify identical files and candidate digest
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO" --jq .private)" = true
+          cd builds
+          sha256sum -c SHA256SUMS.txt
+          cmp Ultimate-Migaku-Exporter.user.js Ultimate-Migaku-Exporter.txt
+          grep -Eq '^// @version[[:space:]]+1\.0\.0$' Ultimate-Migaku-Exporter.user.js
+          node --check Ultimate-Migaku-Exporter.user.js
+      - name: Publish stable-version release (private repository only)
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GH_REPO" --jq .private)" = true
+          if gh release view v1.0.0 >/dev/null 2>&1; then
+            echo "v1.0.0 already exists; not overwriting."
+            exit 0
+          fi
+          gh release create v1.0.0 builds/Ultimate-Migaku-Exporter.user.js builds/Ultimate-Migaku-Exporter.txt builds/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Ultimate Migaku Exporter v1.0.0" --notes-file RELEASE-NOTES.md --latest
