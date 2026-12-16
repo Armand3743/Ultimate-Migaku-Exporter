@@ -9,7 +9,7 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 ![Version](https://img.shields.io/badge/version-1.0.0-ff773b?style=flat-square)
 ![Userscript](https://img.shields.io/badge/userscript-v1.0.0-e91650?style=flat-square)
 ![Desktop and mobile](https://img.shields.io/badge/desktop%20%26%20mobile-8b5cf6?style=flat-square)
-![Community edition](https://img.shields.io/badge/community%20edition-free-2ea043?style=flat-square)
+![Community project](https://img.shields.io/badge/community-project-2ea043?style=flat-square)
 
 [✨ Features](#-features) · [📦 Installation](#-installation) · [📊 Frequency order](#-frequency-order) · [❓ FAQ](#-faq) · [❤️ Support](#-support)
 
@@ -20,7 +20,7 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 
 </div>
 
-> **v1.0.0 — private launch:** The first stable userscript release is prepared for authorized testing. This repository remains private pending licensing clearance and public launch approval. All current community-edition export features are free. Chrome and Firefox store extensions are coming soon.
+> **v1.0.0 — private launch:** The first stable userscript release is prepared for authorized testing. This repository remains private pending licensing clearance and public launch approval. Chrome and Firefox store extensions are coming soon.
 
 ---
 
@@ -176,9 +176,9 @@ The responsive interface includes Dark, Light and System appearance settings. Sw
 ## ❓ FAQ
 
 <details>
-<summary><b>Is UME free?</b></summary>
+<summary><b>How do supporter badges work?</b></summary>
 
-All current community-edition export features are free. No UME account, subscription or paywall is required. Optional supporter recognition is cosmetic.
+Supporters can request a signed Donator code from the maintainer. The code is verified locally and unlocks a cosmetic badge. See the Support section below.
 </details>
 
 <details>
@@ -227,7 +227,7 @@ No. UME is an independent, unofficial community project.
 
 Once the project launches, optional Ko-fi supporters can request a signed Donator code from the maintainer. Redeem it inside UME to display the custom badge; tap the emblem for a thank-you message.
 
-The badge is optional and all current export features work without one. Supporter codes are verified locally.
+The badge recognizes your support. Supporter codes are verified locally.
 
 [Ko-fi](https://ko-fi.com/armand3743#checkoutModal) · [Report a bug / request a feature](https://github.com/Armand3743/Ultimate-Migaku-Exporter/issues)
 
