@@ -2383,9 +2383,10 @@ const UI = {
       }
 
       /* Inline action above the deck header. Never show a floating export button. */
-      #mgkExportInline { box-sizing:border-box; display:flex; flex-direction:column; align-items:flex-start; gap:8px; width:100%; max-width:calc(100vw - 28px); min-width:0; margin:12px auto 16px; flex:0 0 auto; align-self:stretch; grid-column:1/-1; }
-      #mgkExportInline #mgkFab { position:relative; inset:auto; z-index:auto; width:100%; max-width:340px; min-width:0; min-height:56px; padding:12px 18px; box-shadow:0 4px 14px #0003; }
-      #mgkExportInline #mgkQuickStatus { position:static; z-index:auto; width:100%; max-width:340px; box-shadow:none; }
+      #mgkExportInline { box-sizing:border-box; display:flex; flex-direction:column; align-items:stretch; gap:8px; width:100%; max-width:100%; min-width:0; margin:12px auto 16px; flex:0 0 auto; align-self:stretch; grid-column:1/-1; }
+      #mgkExportInline #mgkFab { position:relative; inset:auto; z-index:auto; width:100%; max-width:none; min-width:0; min-height:56px; padding:12px 18px; box-shadow:0 4px 14px #0003; }
+      #mgkExportInline #mgkFab:hover { transform:translateY(-2px); }
+      #mgkExportInline #mgkQuickStatus { position:static; z-index:auto; width:100%; max-width:none; box-shadow:none; }
       #mgkExportInline[hidden] { display:none !important; }
       @media(max-width:600px),(pointer:coarse) {
         #mgkExportInline #mgkFab, #mgkExportInline #mgkQuickStatus { max-width:none; }

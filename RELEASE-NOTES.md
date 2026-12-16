@@ -10,6 +10,9 @@ The first stable-version userscript release of UME, packaged from the successful
 - Frequency ordering using Yomitan ZIP, TXT, CSV or TSV dictionaries, saved locally when available
 - Mobile and desktop import guides, themes and optional Donator badges
 
+## v1.0.0 maintenance update
+- The main exporter launcher now fills the native deck column on desktop and mobile, without widening on hover. No version-number change.
+
 ## Downloads
 - **Ultimate-Migaku-Exporter.user.js** — install with a compatible userscript manager
 - **Ultimate-Migaku-Exporter.txt** — identical source for manual copy/paste

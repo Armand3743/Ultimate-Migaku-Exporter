@@ -13,13 +13,13 @@ concurrency:
 jobs:
   publish:
     if: github.event.repository.private == true
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
-      - name: Verify identical files and candidate digest
+      - name: Verify identical files and corrected digest
         run: |
           set -euo pipefail
           test "$(gh api "repos/$GH_REPO" --jq .private)" = true
@@ -28,12 +28,29 @@ jobs:
           cmp Ultimate-Migaku-Exporter.user.js Ultimate-Migaku-Exporter.txt
           grep -Eq '^// @version[[:space:]]+1\.0\.0$' Ultimate-Migaku-Exporter.user.js
           node --check Ultimate-Migaku-Exporter.user.js
-      - name: Publish stable-version release (private repository only)
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: python .github/scripts/test-launcher-width.py
+      - name: Replace existing v1.0.0 downloads (one authorized private correction)
         run: |
           set -euo pipefail
           test "$(gh api "repos/$GH_REPO" --jq .private)" = true
-          if gh release view v1.0.0 >/dev/null 2>&1; then
-            echo "v1.0.0 already exists; not overwriting."
+          current_tag="$(gh api "repos/$GH_REPO/git/ref/tags/v1.0.0" --jq .object.sha)"
+          current_digest="$(gh api "repos/$GH_REPO/releases/tags/v1.0.0" --jq '.assets[] | select(.name=="Ultimate-Migaku-Exporter.user.js") | .digest')"
+          if [ "$current_digest" = "sha256:42db709060b8345b4926f90a0dcfdbcbd1e1dd81aa3b4a67280f411802e11f2c" ]; then
+            echo "Corrected release already exists."
             exit 0
           fi
-          gh release create v1.0.0 builds/Ultimate-Migaku-Exporter.user.js builds/Ultimate-Migaku-Exporter.txt builds/SHA256SUMS.txt --target "$GITHUB_SHA" --title "Ultimate Migaku Exporter v1.0.0" --notes-file RELEASE-NOTES.md --latest
+          test "$current_tag" = "ea02f9fac382847ebd1e292e00c19be44a9f8376"
+          test "$current_digest" = "sha256:d12f12bede6a861d711f33178eb667be2531419332e382b1d7b4cf8296333548"
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/main" --jq .object.sha)" = "$GITHUB_SHA"
+          gh release upload v1.0.0 builds/Ultimate-Migaku-Exporter.user.js builds/Ultimate-Migaku-Exporter.txt builds/SHA256SUMS.txt --clobber
+          mkdir published
+          gh release download v1.0.0 --dir published
+          (cd published && sha256sum -c SHA256SUMS.txt)
+          cmp builds/SHA256SUMS.txt published/SHA256SUMS.txt
+          gh release edit v1.0.0 --notes-file RELEASE-NOTES.md --latest
+          gh api "repos/$GH_REPO/git/refs/tags/v1.0.0" -X PATCH -f sha="$GITHUB_SHA" -F force=true >/dev/null
