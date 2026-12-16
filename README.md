@@ -87,6 +87,14 @@ Select the decks you want, choose a destination, and customize the export to sui
 
 </div>
 
+### 🇯🇵 Familiar Migaku Japanese Anki cards
+
+UME exports Japanese cards using the official **Migaku Japanese** note type as its foundation, preserving the original field names and familiar card appearance, with UME-specific adjustments for card-front selection and translation display.
+
+The note type is designed to work with the [official Migaku Anki Add-on](https://github.com/migaku-official/Migaku-Anki-Addon) ([AnkiWeb installation](https://ankiweb.net/shared/info/1846879528)), including its desktop note-type customization options. The add-on is optional for basic review. Add-on updates may replace customized templates, and compatibility with every Anki/add-on version has not yet been verified.
+
+<!-- anki-preview-gallery -->
+
 ### ⚡ Export the way you want
 
 - **Full or incremental:** transfer everything, or just new and edited cards.
