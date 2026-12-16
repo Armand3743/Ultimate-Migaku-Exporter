@@ -1,1 +1,248 @@
-# Ultimate-Migaku-Exporter
+<div align="center">
+
+# Ultimate Migaku Exporter
+
+### Your learning data, your choice.
+
+Export your Migaku Memory decks to Anki, take your vocabulary with you, and make the most of your immersion.
+
+![Version](https://img.shields.io/badge/version-1.0.0-ff773b?style=flat-square)
+![Userscript](https://img.shields.io/badge/userscript-coming%20soon-e91650?style=flat-square)
+![Desktop and mobile](https://img.shields.io/badge/desktop%20%26%20mobile-8b5cf6?style=flat-square)
+![Community edition](https://img.shields.io/badge/community%20edition-free-2ea043?style=flat-square)
+
+[✨ Features](#-features) · [📦 Installation](#-installation) · [📊 Frequency order](#-frequency-order) · [❓ FAQ](#-faq) · [❤️ Support](#-support)
+
+<img src="docs/screenshots/v1/deck-export.png" alt="Ultimate Migaku Exporter deck export interface" width="300">
+<img src="docs/screenshots/v1/wordlists.png" alt="Wordlist exporter with light appearance" width="300">
+
+**Made by Armand3743**
+
+</div>
+
+> **Pre-launch preview:** v1.0.0 is being prepared for release. Public downloads and a project-wide license are not yet available. All current community-edition export features are free. Chrome and Firefox store extensions are coming soon.
+
+---
+
+## ✨ Features
+
+| | Feature | What it does |
+| :--: | :-- | :-- |
+| 🃏 | **Anki deck export** | Export your own Migaku Memory cards as Anki `.apkg` packages with supported fields, note types and media. |
+| 📚 | **Multi-deck selection** | Search and filter decks by language, select multiple decks, export separately or merge into one package. |
+| 🗂️ | **Custom destination** | Choose the destination Anki deck or a nested deck using `Parent::Child`. |
+| 🔄 | **Incremental exports** | Export new or edited cards only, with a full-export option when needed. |
+| 🧠 | **Review history & scheduling** | Transfer supported review events, due dates and intervals, with an audit report for verification. |
+| 🇯🇵 | **Japanese card fronts** | Automatic mode or selectable sentence/vocabulary and reading/listening fronts. |
+| 🖼️ | **Images & audio** | Include either independently, adjust conversion quality and file size, or choose presets. |
+| ⚡ | **Performance modes** | Battery saver, Balanced, Turbo and Maximum; adaptive parallel retrieval and progress indicators. |
+| 🚀 | **Quick Export** | Hold the main exporter button for half a second to reuse saved deck selections and export settings. |
+| 🏷️ | **Anki tags** | Custom tags plus optional automatic source deck, language, card type and mining-date tags. |
+| 📊 | **Frequency ordering** | Sort newly exported Anki cards and vocabulary from most common to least common. |
+| 📁 | **Frequency dictionary ZIPs** | Import Yomitan/Yomichan frequency ZIPs directly, or use TXT, CSV and TSV. |
+| 📝 | **Vocabulary export** | Export supported vocabulary categories and statuses as TXT, CSV or both. |
+| 📋 | **Wordlist organization** | Language filters, combined/separate categories, deduplicated TXT, ZIP packaging and incremental export history. |
+| 📥 | **Known Words import guide** | Step-by-step instructions for using Migaku's own bulk word-entry feature on mobile and desktop. |
+| 🎨 | **Appearance** | Dark, Light and System themes, responsive layouts and remembered preferences. |
+| 💾 | **Local persistence** | Keep export history, preferences and frequency lists locally when browser storage permits. |
+| ✅ | **Ready notification** | A short notification confirms that UME has successfully loaded. |
+| 🔔 | **Userscript updates** | Standard userscript-manager update metadata targets the stable release after publication. |
+| 💖 | **Donator badge** | Optional signed supporter codes unlock a cosmetic emblem with a thank-you tooltip. |
+
+## 📦 Installation
+
+### Userscript — coming soon
+
+The first public release will be a userscript for compatible desktop and mobile browsers.
+
+Once released:
+
+1. Install a compatible userscript manager, such as Violentmonkey or Tampermonkey.
+2. Open the `.user.js` download from [GitHub Releases](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases) and confirm installation, or paste the identical TXT source into a new script.
+3. Sign in at [study.migaku.com](https://study.migaku.com/) and open Memory.
+4. After the readiness notification, press **Migaku Exporter** above your decks.
+
+Disable older exporter copies to avoid conflicts. Start with a small sample and verify the imported cards before relying on migrated data.
+
+### Browser extensions — coming soon
+
+| Browser | Availability |
+| :-- | :-- |
+| 🟠 Firefox / Firefox for Android | Planned; testing and store approval pending |
+| 🌐 Chrome / compatible Chromium browsers | Planned; testing and store approval pending |
+
+Native extension packages are not distributed in this repository yet.
+
+---
+
+## 🃏 Decks & Anki exports
+
+Select the decks you want, choose a destination, and customize the export to suit your study workflow.
+
+<div align="center">
+
+<img src="docs/screenshots/v1/deck-picker.png" alt="Search and select Migaku Memory decks" width="290">
+<img src="docs/screenshots/v1/card-front.png" alt="Japanese card front settings" width="290">
+<img src="docs/screenshots/v1/media-settings.png" alt="Media quality settings" width="290">
+
+<sub>Deck selection · Japanese card fronts · Media settings</sub>
+
+</div>
+
+### ⚡ Export the way you want
+
+- **Full or incremental:** transfer everything, or just new and edited cards.
+- **Separate or merged:** create individual APKGs or combine selected decks.
+- **Media:** choose images, audio and conversion settings; use presets or custom quality.
+- **Performance:** choose a mode appropriate for your device.
+- **Delivery:** download APKGs or share/open them in Anki when supported.
+- **Quick Export:** configure once, then hold the main button for 0.5 seconds.
+
+### 🧠 Preserve your progress
+
+UME migrates supported scheduling information and review history rather than treating every card as brand new. Each APKG includes a `migaku-srs.json` audit report. Migaku's proprietary memory state is not reconstructed; some historical intervals require approximation. Always verify imported cards and scheduling before deleting original data.
+
+## 📊 Frequency order
+
+Learn the most useful words first, even when your cards were mined in a different order.
+
+<div align="center">
+<img src="docs/screenshots/v1/frequency-order.png" alt="Frequency order controls with a small example list" width="360">
+</div>
+
+Upload a frequency dictionary directly. UME uses its ranks to order **new** Anki cards within each package and to sort TXT/CSV vocabulary exports. Previously reviewed cards retain their migrated schedules; unranked words go last.
+
+| Format | How it is interpreted |
+| :-- | :-- |
+| `.zip` | Yomitan/Yomichan term frequency dictionary, including JPDB and Jiten formats |
+| `.txt` | One word per line, most common first |
+| `.csv` / `.tsv` | Header `word,rank` (lower rank first) or `word,count` (higher count first) |
+
+The active list is shared between Decks, Wordlists and Quick Export. It is stored locally in IndexedDB when available, so you normally only need to upload it once. Limits: 32 MB ZIP, 128 MB expanded metadata, 8 MB text and one million distinct terms. Normalized exact matching is used, including simple Japanese reading annotations; homographs use the best available frequency rather than being distinguished by reading.
+
+**Anki setup:** use Sequential insertion, Ascending position gathering and Order gathered sorting, and verify an import with scheduling retained. UME does not globally reorder cards already in your collection. See [Anki's display order guide](https://docs.ankiweb.net/deck-options.html#display-order).
+
+### 🌍 Find a frequency dictionary
+
+| Resource | Coverage |
+| :-- | :-- |
+| [Kuuuube's dictionaries](https://github.com/Kuuuube/yomitan-dictionaries) | Japanese / JPDB |
+| [Jiten](https://jiten.moe/frequency-dictionaries) | Japanese |
+| [MarvNC's dictionary collection](https://github.com/MarvNC/yomitan-dictionaries) | Mandarin and other languages |
+| [Leipzig to Yomitan](https://github.com/StefanVukovic99/leipzig-to-yomitan) | Multilingual lists, including Spanish |
+
+Choose a term-frequency dictionary appropriate to the language you're exporting. UME does not bundle third-party frequency lists.
+
+## 📝 Wordlists & vocabulary
+
+<div align="center">
+<img src="docs/screenshots/v1/wordlists.png" alt="Vocabulary category selection" width="330">
+<img src="docs/screenshots/v1/wordlist-format.png" alt="Wordlist format and organization" width="330">
+</div>
+
+Take your vocabulary wherever you need it.
+
+- Filter by language and supported categories such as Known, Learning, Tracked and Ignored.
+- **TXT:** plain words, one per line, deduplicated.
+- **CSV:** dictionary form, secondary field, part of speech, language and status metadata.
+- Choose one format or both; combine categories or keep them separate.
+- Multiple output files are bundled into a ZIP.
+- Choose incremental or full export, with independent vocabulary export history.
+- Apply optional frequency sorting. Explicit Unknown and deleted entries are excluded.
+
+## 📥 Import Known Words into Migaku
+
+UME includes a guide to Migaku's native word-entry feature — no direct changes to your learning statuses.
+
+<div align="center">
+<img src="docs/screenshots/v1/guide-mobile.png" alt="Mobile Known Words import instructions" width="285">
+<img src="docs/screenshots/v1/guide-desktop.png" alt="Desktop extension Known Words import instructions" width="540">
+</div>
+
+1. Copy your vocabulary as plain text, one word per line or comma-separated.
+2. Open the official Migaku app or browser extension and select the target language.
+3. Open the Word Browser.
+4. Find **Manually enter words** under the More options icon (three dots).
+5. Paste the words, review the list and confirm in Migaku.
+
+If a large list fails, try smaller batches. Menu labels may differ by app or browser extension version.
+
+## 🎨 Made for desktop & mobile
+
+The responsive interface includes Dark, Light and System appearance settings. Switch themes at any time. Your preferences, export history and frequency list are kept locally when storage is available.
+
+<sub>All screenshots in this README are actual v1.0.0 Chromium captures using synthetic demonstration data. The supporter badge and frequency list are demonstration states; they contain no personal Migaku data.</sub>
+
+---
+
+## ❓ FAQ
+
+<details>
+<summary><b>Is UME free?</b></summary>
+
+All current community-edition export features are free. No UME account, subscription or paywall is required. Optional supporter recognition is cosmetic.
+</details>
+
+<details>
+<summary><b>Will UME change or delete my Migaku cards?</b></summary>
+
+The exporter reads your data to create local files. The import guide uses Migaku's own controls. It does not automatically write learning statuses or delete your cards.
+</details>
+
+<details>
+<summary><b>Do I have to upload my frequency dictionary every time?</b></summary>
+
+No. It is saved locally in IndexedDB when browser storage permits. You can remove it whenever you want. Clearing site data or browser storage eviction may remove the saved list.
+</details>
+
+<details>
+<summary><b>Can I export only new cards?</b></summary>
+
+Yes. The incremental export ledger remembers exported content and changes locally. A requested download is not proof of a successful import; use a full export if the previous transfer failed.
+</details>
+
+<details>
+<summary><b>Will review history and frequency ordering work exactly like Migaku?</b></summary>
+
+Not necessarily. Anki and Migaku have different scheduling systems. UME preserves supported history and due information and ranks new-card positions, but does not recreate proprietary memory state or reorder existing Anki cards. Verify a sample import first.
+</details>
+
+<details>
+<summary><b>Does UME send my information to its developer?</b></summary>
+
+There is no UME-operated telemetry, payment or badge-verification server. The exporter reads local Migaku data and uses existing Migaku and Firebase endpoints to retrieve media. The userscript loads pinned SQL.js and JSZip from CDNJS. See the [privacy overview](docs/PRIVACY.md).
+</details>
+
+<details>
+<summary><b>Is UME affiliated with Migaku?</b></summary>
+
+No. UME is an independent, unofficial community project.
+</details>
+
+## ❤️ Support
+
+<div align="center">
+<img src="docs/screenshots/v1/donator-badge.png" alt="Custom Donator emblem and supporter controls" width="320">
+
+**Enjoying UME? A small tip helps keep the project growing. Every bit of support means a lot! ❤️**
+</div>
+
+Once the project launches, optional Ko-fi supporters can request a signed Donator code from the maintainer. Redeem it inside UME to display the custom badge; tap the emblem for a thank-you message.
+
+The badge is optional and all current export features work without one. Supporter codes are verified locally.
+
+[Ko-fi](https://ko-fi.com/armand3743#checkoutModal) · [Report a bug / request a feature](https://github.com/Armand3743/Ultimate-Migaku-Exporter/issues)
+
+## 📄 License & release status
+
+The project-wide license is pending review. Third-party components have their own rights and notices. No public redistribution license is granted yet. Public downloads will be enabled once licensing and release checks are complete.
+
+UME is unofficial and not affiliated with or endorsed by Migaku. Verify exported data before relying on it; this is not a full account backup or restoration system.
+
+---
+
+<div align="center">
+
+**Made with ❤️ by Armand3743**
+
+</div>
