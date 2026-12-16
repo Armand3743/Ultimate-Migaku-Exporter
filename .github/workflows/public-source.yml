@@ -1,4 +1,4 @@
-name: Verify public userscript source and update release notes
+name: Verify userscript and replace v1.0.0 translation-spacing correction
 on:
   push:
     branches: [main]
@@ -7,6 +7,9 @@ on:
   workflow_dispatch:
 permissions:
   contents: write
+concurrency:
+  group: v1-translation-spacing
+  cancel-in-progress: false
 jobs:
   verify:
     if: github.repository == 'Armand3743/Ultimate-Migaku-Exporter' && github.event.repository.private == false
@@ -21,11 +24,38 @@ jobs:
           git diff --exit-code -- builds
           node --check builds/Ultimate-Migaku-Exporter.user.js
           (cd builds && sha256sum -c SHA256SUMS.txt)
-      - name: Refresh release description only
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install playwright==1.51.0
+      - run: python -m playwright install --with-deps chromium
+      - run: sudo apt-get update && sudo apt-get install -y fonts-noto-cjk
+      - run: python .github/scripts/render-card-previews.py
+      - name: Save updated card previews
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/screenshots/anki
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh Anki previews without automatic translation gap"
+            git push origin HEAD:main
+          fi
+      - name: Replace authorized v1.0.0 assets and notes
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = false
-          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" --jq '.assets[] | select(.name=="Ultimate-Migaku-Exporter.user.js") | .digest')" = "sha256:42db709060b8345b4926f90a0dcfdbcbd1e1dd81aa3b4a67280f411802e11f2c"
+          current="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" --jq '.assets[] | select(.name=="Ultimate-Migaku-Exporter.user.js") | .digest')"
+          test "$current" = "sha256:42db709060b8345b4926f90a0dcfdbcbd1e1dd81aa3b4a67280f411802e11f2c" || test "$current" = "sha256:443dede12c932d1c772313e9a759a0a1381ed82c5845e0289325124bbb0306f8"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$(git rev-parse HEAD)"
+          if [ "$current" != "sha256:443dede12c932d1c772313e9a759a0a1381ed82c5845e0289325124bbb0306f8" ]; then
+            gh release upload v1.0.0 builds/Ultimate-Migaku-Exporter.user.js builds/Ultimate-Migaku-Exporter.txt builds/SHA256SUMS.txt --clobber
+          fi
+          mkdir published
+          gh release download v1.0.0 --dir published
+          (cd published && sha256sum -c SHA256SUMS.txt)
+          cmp builds/SHA256SUMS.txt published/SHA256SUMS.txt
           gh release edit v1.0.0 --notes-file RELEASE-NOTES.md
+          gh api "repos/$GITHUB_REPOSITORY/git/refs/tags/v1.0.0" -X PATCH -f sha="$(git rev-parse HEAD)" -F force=true >/dev/null

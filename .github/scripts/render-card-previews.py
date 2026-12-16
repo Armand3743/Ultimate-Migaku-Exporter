@@ -15,7 +15,7 @@ template = model["tmpls"][0]
 fields = {f["name"]: "" for f in model["flds"]}
 fields.update({
     "Sentence": "毎日、日本語を勉強しています。",
-    "Translation": "I study Japanese every day.",
+    "Translation": "I study Japanese every day.<br><b>[every day]</b> [Japanese] [study]",
     "Target Word": "勉強",
     "Definitions": "べんきょう<br>study; learning",
     "Reading": "べんきょう",
@@ -62,6 +62,14 @@ with sync_playwright() as pw:
             page.wait_for_timeout(500)
             expected = "毎日" if mode == "sentence" or side == "back" else "勉強"
             assert expected in page.locator(".migaku-card").inner_text()
+            if side == "back":
+                translation = page.locator("#migaku-card-translation")
+                original = translation.inner_html()
+                page.locator(".migaku-translation-toggle").click()
+                assert translation.is_visible()
+                assert translation.inner_html() == original
+                assert translation.locator(".migaku-gloss-gap").count() == 0
+                assert "[every day] [Japanese] [study]" in translation.inner_text()
             page.screenshot(path=str(out / f"{mode}-{side}.png"), animations="disabled")
             page.close()
     browser.close()

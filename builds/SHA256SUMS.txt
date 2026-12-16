@@ -1,2 +1,2 @@
-42db709060b8345b4926f90a0dcfdbcbd1e1dd81aa3b4a67280f411802e11f2c  Ultimate-Migaku-Exporter.user.js
-42db709060b8345b4926f90a0dcfdbcbd1e1dd81aa3b4a67280f411802e11f2c  Ultimate-Migaku-Exporter.txt
+443dede12c932d1c772313e9a759a0a1381ed82c5845e0289325124bbb0306f8  Ultimate-Migaku-Exporter.user.js
+443dede12c932d1c772313e9a759a0a1381ed82c5845e0289325124bbb0306f8  Ultimate-Migaku-Exporter.txt

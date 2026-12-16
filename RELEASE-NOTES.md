@@ -13,6 +13,8 @@ The first stable userscript release of UME, an independent personal project shar
 ## v1.0.0 maintenance update
 - The main exporter launcher now fills the native deck column on desktop and mobile, without widening on hover. No version-number change.
 
+- Removed the automatic extra blank line before bracketed literal glosses in Japanese card translations. Original translation content and formatting are retained; the reveal button is unchanged.
+
 ## Downloads
 - **Ultimate-Migaku-Exporter.user.js** — install with a compatible userscript manager
 - **Ultimate-Migaku-Exporter.txt** — identical source for manual copy/paste
