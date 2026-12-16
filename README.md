@@ -93,7 +93,18 @@ UME exports Japanese cards using the official **Migaku Japanese** note type as i
 
 The note type is designed to work with the [official Migaku Anki Add-on](https://github.com/migaku-official/Migaku-Anki-Addon) ([AnkiWeb installation](https://ankiweb.net/shared/info/1846879528)), including its desktop note-type customization options. The add-on is optional for basic review. Add-on updates may replace customized templates, and compatibility with every Anki/add-on version has not yet been verified.
 
-<!-- anki-preview-gallery -->
+<div align="center">
+
+| Sentence · front | Sentence · back |
+| :---: | :---: |
+| <img src="docs/screenshots/anki/sentence-front.png" alt="Sentence reading card front" width="300"> | <img src="docs/screenshots/anki/sentence-back.png" alt="Sentence reading card back" width="300"> |
+| **Vocabulary · front** | **Vocabulary · back** |
+| <img src="docs/screenshots/anki/vocabulary-front.png" alt="Vocabulary reading card front" width="300"> | <img src="docs/screenshots/anki/vocabulary-back.png" alt="Vocabulary reading card back" width="300"> |
+
+</div>
+
+<sub>Browser captures of the actual v1.0.0 bundled Anki template using synthetic Japanese examples, without personal data or media. These are template previews, not live Anki screenshots; rendering and add-on controls may differ by device.</sub>
+
 
 ### ⚡ Export the way you want
 
