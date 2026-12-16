@@ -1,6 +1,6 @@
-# 🔒 Privacy overview — pre-launch draft
+# 🔒 Privacy overview
 
-Ultimate Migaku Exporter (UME) is an unofficial tool maintained by Armand3743. This overview describes the current release candidate and is not a finalized public privacy notice.
+Ultimate Migaku Exporter (UME) is an unofficial tool maintained by Armand3743. This overview describes the v1.0.0 userscript's data handling.
 
 ## Data processing
 
@@ -16,4 +16,4 @@ Ko-fi handles donations and messages under its own privacy policy. The maintaine
 
 ## Contact
 
-For project questions or bugs, use the repository issue tracker when it is publicly available. Do not post private learning data, exported decks, credentials, tokens or donor information in an issue. Final contact details, retention arrangements and public privacy notice will be reviewed before launch.
+For project questions or bugs, use the [repository issue tracker](https://github.com/Armand3743/Ultimate-Migaku-Exporter/issues). Do not post private learning data, exported decks, credentials, tokens or donor information in an issue. For questions about supporter messages or their retention, contact the maintainer via Ko-fi. This overview is not a legal compliance certification.

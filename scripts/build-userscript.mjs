@@ -1,0 +1,14 @@
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {resolve,dirname} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createHash} from 'node:crypto';
+const root=resolve(dirname(fileURLToPath(import.meta.url)),'..');
+const read=name=>readFileSync(resolve(root,'src',name),'utf8');
+const body=read('userscript-header.txt')+'\n'+`(function(){\n'use strict';\nif(document.getElementById('mgkExportUI') || document.getElementById('mgkFab')) return;\n${read('platform-userscript.js')}\n${read('supporter.js')}\n${read('core.js')}\n})();\n`;
+const dest=resolve(root,'builds');
+mkdirSync(dest,{recursive:true});
+const names=['Ultimate-Migaku-Exporter.user.js','Ultimate-Migaku-Exporter.txt'];
+for(const name of names)writeFileSync(resolve(dest,name),body);
+const digest=createHash('sha256').update(body).digest('hex');
+writeFileSync(resolve(dest,'SHA256SUMS.txt'),names.map(name=>digest+'  '+name+'\n').join(''));
+console.log('Generated identical userscript and TXT: '+digest);

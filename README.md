@@ -10,6 +10,7 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 ![Userscript](https://img.shields.io/badge/userscript-v1.0.0-e91650?style=flat-square)
 ![Desktop and mobile](https://img.shields.io/badge/desktop%20%26%20mobile-8b5cf6?style=flat-square)
 ![Community project](https://img.shields.io/badge/community-project-2ea043?style=flat-square)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](LICENSE)
 
 [✨ Features](#-features) · [📦 Installation](#-installation) · [📊 Frequency order](#-frequency-order) · [❓ FAQ](#-faq) · [❤️ Support](#-support)
 
@@ -20,7 +21,13 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 
 </div>
 
-> **v1.0.0 — private launch:** The first stable userscript release is prepared for authorized testing. This repository remains private pending licensing clearance and public launch approval. Chrome and Firefox store extensions are coming soon.
+> **🎉 v1.0.0 is available.** UME is an independent personal project shared with the language-learning community. The userscript has been tested by the maintainer on desktop and mobile. Chrome and Firefox store extensions are planned.
+
+<div align="center">
+
+[**📥 Download userscript**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js) · [**📄 TXT source**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.txt) · [**📦 Releases**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases)
+
+</div>
 
 ---
 
@@ -46,17 +53,17 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 | 🎨 | **Appearance** | Dark, Light and System themes, responsive layouts and remembered preferences. |
 | 💾 | **Local persistence** | Keep export history, preferences and frequency lists locally when browser storage permits. |
 | ✅ | **Ready notification** | A short notification confirms that UME has successfully loaded. |
-| 🔔 | **Userscript updates** | Standard userscript-manager update metadata targets the stable release; public automatic updates require public access. |
+| 🔔 | **Userscript updates** | Standard userscript-manager update metadata points to the latest stable GitHub release. |
 | 💖 | **Donator badge** | Optional signed supporter codes unlock a cosmetic emblem with a thank-you tooltip. |
 
 ## 📦 Installation
 
 ### Userscript — v1.0.0
 
-The first stable release is a userscript for compatible desktop and mobile browsers. Downloads are restricted to authorized repository users until public launch.
+The first stable release is a userscript for compatible desktop and mobile browsers. Download it directly below, or find all release assets and checksums on the [Releases page](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest).
 
 1. Install a compatible userscript manager, such as Violentmonkey or Tampermonkey.
-2. Open the `.user.js` download from [GitHub Releases](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases) and confirm installation, or paste the identical TXT source into a new script.
+2. Open the [**`.user.js` download**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js) and confirm installation, or copy the [identical TXT source](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.txt) into a new script and save.
 3. Sign in at [study.migaku.com](https://study.migaku.com/) and open Memory.
 4. After the readiness notification, press **Migaku Exporter** above your decks.
 
@@ -244,15 +251,28 @@ No. UME is an independent, unofficial community project.
 **Enjoying UME? A small tip helps keep the project growing. Every bit of support means a lot! ❤️**
 </div>
 
-Once the project launches, optional Ko-fi supporters can request a signed Donator code from the maintainer. Redeem it inside UME to display the custom badge; tap the emblem for a thank-you message.
+Optional Ko-fi supporters can request a signed Donator code from the maintainer. Redeem it inside UME to display the custom badge; tap the emblem for a thank-you message.
 
 The badge recognizes your support. Supporter codes are verified locally.
 
 [Ko-fi](https://ko-fi.com/armand3743#checkoutModal) · [Report a bug / request a feature](https://github.com/Armand3743/Ultimate-Migaku-Exporter/issues)
 
-## 📄 License & release status
+## 🤝 Development & contributions
 
-The project-wide license is pending review. Third-party components have their own rights and notices. No public redistribution license is granted yet. The v1.0.0 release remains private until applicable third-party rights, licensing and release checks are resolved.
+UME began as a personal tool for my own Japanese studies. I decided to share it with the community so other learners could benefit, too. Bug reports, constructive feedback and contributions are welcome. This is a spare-time project, so updates and support are best-effort.
+
+The editable userscript source is in [`src/`](src/). Rebuild it with Node.js 22 or later:
+
+```sh
+node scripts/build-userscript.mjs
+node --check builds/Ultimate-Migaku-Exporter.user.js
+```
+
+The build generates identical JavaScript and TXT copies plus SHA-256 checksums. Please use synthetic examples in issue reports; never attach private decks, login tokens or personal data.
+
+## 📄 License & credits
+
+The author's original UME contributions are offered under the [GNU General Public License v3.0](LICENSE). Third-party copyright notices and applicable licenses are retained. The source includes contributions derived from [SirOlaf's exporter](https://github.com/SirOlaf/migaku-anki-exporter) (MIT), [wa-ra-ki's exporter](https://github.com/wa-ra-ki/Migaku-Exporter), and a customized Migaku Japanese note type. The exact redistribution rights for the inherited wa-ra-ki contributions and embedded note template have not been independently confirmed. The GPL notice does not grant rights over material the author does not own; see [third-party credits and licensing](docs/THIRD-PARTY.md).
 
 UME is unofficial and not affiliated with or endorsed by Migaku. Verify exported data before relying on it; this is not a full account backup or restoration system.
 

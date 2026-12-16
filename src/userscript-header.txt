@@ -1,0 +1,15 @@
+// ==UserScript==
+// @name        Ultimate Migaku Exporter
+// @namespace   http://tampermonkey.net/
+// @match       https://study.migaku.com/*
+// @grant       GM_getResourceURL
+// @run-at      document-idle
+// @version     1.0.0
+// @author      Armand3743
+// @description Export Migaku Memory decks to Anki (.apkg) with media and review history, or save wordlists as TXT and CSV.
+// @require     data:application/javascript,%3BglobalThis.setImmediate%3DsetTimeout%3B
+// @require     https://cdnjs.cloudflare.com/ajax/libs/sql.js/1.13.0/sql-wasm.js
+// @require     https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js
+// @downloadURL https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js
+// @updateURL   https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js
+// ==/UserScript==

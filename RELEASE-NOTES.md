@@ -1,6 +1,6 @@
 # Ultimate Migaku Exporter v1.0.0
 
-The first stable-version userscript release of UME, packaged from the successfully built and tested private v1.0.0 candidate.
+The first stable userscript release of UME, an independent personal project shared with the language-learning community.
 
 ## What's included
 - Anki APKG deck export with media, supported scheduling and review history
@@ -18,7 +18,7 @@ The first stable-version userscript release of UME, packaged from the successful
 - **Ultimate-Migaku-Exporter.txt** — identical source for manual copy/paste
 - **SHA256SUMS.txt** — verify file integrity
 
-Chrome and Firefox store extensions are coming soon. Native packages and supporter generator remain in the private development repository.
+Chrome and Firefox store extensions are coming soon. Native browser packages are not part of this release.
 
 ## Important
-This is a private stable-version release, not authorization for public redistribution. Third-party rights and the project-wide license remain unresolved. Desktop live acceptance and exact Anki frequency ordering still require verification. Test a small import before relying on migrated data. No change to existing supporter codes or the private signing key.
+The maintainer has tested deck and wordlist exports on desktop and mobile. Exact scheduling and frequency order can vary with Anki settings; test a small import before relying on migrated data. The author's original contributions are licensed under GPL-3.0; see the repository's LICENSE and third-party credits for scope and unresolved upstream permissions. UME is unofficial and not affiliated with Migaku.

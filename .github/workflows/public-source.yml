@@ -1,0 +1,31 @@
+name: Verify public userscript source and update release notes
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/public-source.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  verify:
+    if: github.repository == 'Armand3743/Ultimate-Migaku-Exporter' && github.event.repository.private == false
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          node scripts/build-userscript.mjs
+          git diff --exit-code -- builds
+          node --check builds/Ultimate-Migaku-Exporter.user.js
+          (cd builds && sha256sum -c SHA256SUMS.txt)
+      - name: Refresh release description only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = false
+          test "$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" --jq '.assets[] | select(.name=="Ultimate-Migaku-Exporter.user.js") | .digest')" = "sha256:42db709060b8345b4926f90a0dcfdbcbd1e1dd81aa3b4a67280f411802e11f2c"
+          gh release edit v1.0.0 --notes-file RELEASE-NOTES.md
