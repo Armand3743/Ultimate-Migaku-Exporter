@@ -12,6 +12,144 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 ![Community project](https://img.shields.io/badge/community-project-2ea043?style=flat-square)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](LICENSE)
 
+[✨ Features](#-features) · [📦 Installation](#-installation) · [🔁 Batch card fronts](#-change-card-fronts-in-bulk-in-anki) · [📊 Frequency order](#-frequency-order) · [❓ FAQ](#-faq) · [❤️ Support](#-support)
+
+<img src="docs/screenshots/v1/deck-export.png" alt="Ultimate Migaku Exporter deck export interface" width="300">
+<img src="docs/screenshots/v1/wordlists.png" alt="Wordlist exporter with light appearance" width="300">
+
+**Made by Armand3743**
+
+</div>
+
+> **🎉 v1.0.0 is available.** UME is an independent personal project shared with the language-learning community. The userscript has been tested by the maintainer on desktop and mobile. Chrome and Firefox store extensions are planned.
+
+<div align="center">
+
+[**📥 Download userscript**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js) · [**📄 TXT source**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.txt) · [**📦 Releases**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases)
+
+</div>
+
+---
+
+## ✨ Features
+
+| | Feature | What it does |
+| :--: | :-- | :-- |
+| 🃏 | **Anki deck export** | Export your own Migaku Memory cards as Anki `.apkg` packages with supported fields, note types and media. |
+| 📚 | **Multi-deck selection** | Search and filter decks by language, select multiple decks, export separately or merge into one package. |
+| 🗂️ | **Custom destination** | Choose the destination Anki deck or a nested deck using `Parent::Child`. |
+| 🔄 | **Incremental exports** | Export new or edited cards only, with a full-export option when needed. |
+| 🧠 | **Review history & scheduling** | Transfer supported review events, due dates and intervals, with an audit report for verification. |
+| 🇯🇵 | **Japanese card fronts** | Automatic mode or selectable sentence/vocabulary and reading/listening fronts. |
+| 🖼️ | **Images & audio** | Include either independently, adjust conversion quality and file size, or choose presets. |
+| ⚡ | **Performance modes** | Battery saver, Balanced, Turbo and Maximum; adaptive parallel retrieval and progress indicators. |
+| 🚀 | **Quick Export** | Hold the main exporter button for half a second to reuse saved deck selections and export settings. |
+| 🏷️ | **Anki tags** | Custom tags plus optional automatic source deck, language, card type and mining-date tags. |
+| 📊 | **Frequency ordering** | Sort newly exported Anki cards and vocabulary from most common to least common. |
+| 📁 | **Frequency dictionary ZIPs** | Import Yomitan/Yomichan frequency ZIPs directly, or use TXT, CSV and TSV. |
+| 📝 | **Vocabulary export** | Export supported vocabulary categories and statuses as TXT, CSV or both. |
+| 📋 | **Wordlist organization** | Language filters, combined/separate categories, deduplicated TXT, ZIP packaging and incremental export history. |
+| 📥 | **Known Words import guide** | Step-by-step instructions for using Migaku's own bulk word-entry feature on mobile and desktop. |
+| 🎨 | **Appearance** | Dark, Light and System themes, responsive layouts and remembered preferences. |
+| 💾 | **Local persistence** | Keep export history, preferences and frequency lists locally when browser storage permits. |
+| ✅ | **Ready notification** | A short notification confirms that UME has successfully loaded. |
+| 🔔 | **Userscript updates** | Standard userscript-manager update metadata points to the latest stable GitHub release. |
+| 💖 | **Donator badge** | Optional signed supporter codes unlock a cosmetic emblem with a thank-you tooltip. |
+
+## 📦 Installation
+
+### Userscript — v1.0.0
+
+The first stable release is a userscript for compatible desktop and mobile browsers. Download it directly below, or find all release assets and checksums on the [Releases page](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest).
+
+1. Install a compatible userscript manager, such as Violentmonkey or Tampermonkey.
+2. Open the [**`.user.js` download**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js) and confirm installation, or copy the [identical TXT source](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.txt) into a new script and save.
+3. Sign in at [study.migaku.com](https://study.migaku.com/) and open Memory.
+4. After the readiness notification, press **Migaku Exporter** above your decks.
+
+Disable older exporter copies to avoid conflicts. Start with a small sample and verify the imported cards before relying on migrated data.
+
+### Browser extensions — coming soon
+
+| Browser | Availability |
+| :-- | :-- |
+| 🟠 Firefox / Firefox for Android | Planned; testing and store approval pending |
+| 🌐 Chrome / compatible Chromium browsers | Planned; testing and store approval pending |
+
+Native extension packages are not distributed in this repository yet.
+
+---
+
+## 🃏 Decks & Anki exports
+
+Select the decks you want, choose a destination, and customize the export to suit your study workflow.
+
+<div align="center">
+
+<img src="docs/screenshots/v1/deck-picker.png" alt="Search and select Migaku Memory decks" width="290">
+<img src="docs/screenshots/v1/card-front.png" alt="Japanese card front settings" width="290">
+<img src="docs/screenshots/v1/media-settings.png" alt="Media quality settings" width="290">
+
+<sub>Deck selection · Japanese card fronts · Media settings</sub>
+
+</div>
+
+### 🇯🇵 Familiar Migaku Japanese Anki cards
+
+UME exports Japanese cards using the official **Migaku Japanese** note type as its foundation, preserving the original field names and familiar card appearance, with UME-specific adjustments for card-front selection and a translation reveal button. Translation content and its original formatting are preserved without an automatically inserted blank line before literal glosses.
+
+The note type is designed to work with the [official Migaku Anki Add-on](https://github.com/migaku-official/Migaku-Anki-Addon) ([AnkiWeb installation](https://ankiweb.net/shared/info/1846879528)), including its desktop note-type customization options. The add-on is optional for basic review. Add-on updates may replace customized templates, and compatibility with every Anki/add-on version has not yet been verified.
+
+<div align="center">
+
+| Sentence · front | Sentence · back |
+| :---: | :---: |
+| <img src="docs/screenshots/anki/sentence-front.png" alt="Sentence reading card front" width="300"> | <img src="docs/screenshots/anki/sentence-back.png" alt="Sentence reading card back" width="300"> |
+| **Vocabulary · front** | **Vocabulary · back** |
+| <img src="docs/screenshots/anki/vocabulary-front.png" alt="Vocabulary reading card front" width="300"> | <img src="docs/screenshots/anki/vocabulary-back.png" alt="Vocabulary reading card back" width="300"> |
+
+</div>
+
+<sub>Browser captures of the actual v1.0.0 bundled Anki template using synthetic Japanese examples, without personal data or media. These are template previews, not live Anki screenshots; rendering and add-on controls may differ by device.</sub>
+
+
+### 🔁 Change card fronts in bulk in Anki
+
+Already exported your cards? You can switch their reading/listening or sentence/vocabulary modes directly in Anki, **without re-exporting, creating new cards or resetting review history**. No additional add-on is required for this method.
+
+The UME-bundled Migaku Japanese template uses two fields to control the card front:
+
+| Card mode | `Is Vocabulary Card` | `Is Audio Card` |
+| :-- | :--: | :--: |
+| Sentence reading | Empty | Empty |
+| Vocabulary reading | `1` | Empty |
+| Sentence listening | Empty | `1` |
+| Vocabulary listening | `1` | `1` |
+
+**Example: change a whole deck to sentence listening cards**
+
+1. On desktop Anki, open **Browse** and select your deck. Restrict the results to notes using the UME-customized Migaku Japanese note type (and the cards you actually want to change).
+2. Select the desired rows with `Ctrl+A` (Windows/Linux) or `Cmd+A` (macOS), or select a smaller group.
+3. Open **Notes → Find and Replace**.
+4. **Check “Treat input as regular expression”** — it is unchecked by default in Anki. Also keep **Selected notes only** checked.
+5. Apply these two Find and Replace operations separately:
+
+| Setting | Operation 1: sentence mode | Operation 2: listening mode |
+| :-- | :-- | :-- |
+| Find | `^.*<div align="center">
+
+# Ultimate Migaku Exporter
+
+### Your learning data, your choice.
+
+Export your Migaku Memory decks to Anki, take your vocabulary with you, and make the most of your immersion.
+
+![Version](https://img.shields.io/badge/version-1.0.0-ff773b?style=flat-square)
+![Userscript](https://img.shields.io/badge/userscript-v1.0.0-e91650?style=flat-square)
+![Desktop and mobile](https://img.shields.io/badge/desktop%20%26%20mobile-8b5cf6?style=flat-square)
+![Community project](https://img.shields.io/badge/community-project-2ea043?style=flat-square)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](LICENSE)
+
 [✨ Features](#-features) · [📦 Installation](#-installation) · [📊 Frequency order](#-frequency-order) · [❓ FAQ](#-faq) · [❤️ Support](#-support)
 
 <img src="docs/screenshots/v1/deck-export.png" alt="Ultimate Migaku Exporter deck export interface" width="300">
@@ -112,6 +250,248 @@ The note type is designed to work with the [official Migaku Anki Add-on](https:/
 
 <sub>Browser captures of the actual v1.0.0 bundled Anki template using synthetic Japanese examples, without personal data or media. These are template previews, not live Anki screenshots; rendering and add-on controls may differ by device.</sub>
 
+
+ | `^.*<div align="center">
+
+# Ultimate Migaku Exporter
+
+### Your learning data, your choice.
+
+Export your Migaku Memory decks to Anki, take your vocabulary with you, and make the most of your immersion.
+
+![Version](https://img.shields.io/badge/version-1.0.0-ff773b?style=flat-square)
+![Userscript](https://img.shields.io/badge/userscript-v1.0.0-e91650?style=flat-square)
+![Desktop and mobile](https://img.shields.io/badge/desktop%20%26%20mobile-8b5cf6?style=flat-square)
+![Community project](https://img.shields.io/badge/community-project-2ea043?style=flat-square)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](LICENSE)
+
+[✨ Features](#-features) · [📦 Installation](#-installation) · [📊 Frequency order](#-frequency-order) · [❓ FAQ](#-faq) · [❤️ Support](#-support)
+
+<img src="docs/screenshots/v1/deck-export.png" alt="Ultimate Migaku Exporter deck export interface" width="300">
+<img src="docs/screenshots/v1/wordlists.png" alt="Wordlist exporter with light appearance" width="300">
+
+**Made by Armand3743**
+
+</div>
+
+> **🎉 v1.0.0 is available.** UME is an independent personal project shared with the language-learning community. The userscript has been tested by the maintainer on desktop and mobile. Chrome and Firefox store extensions are planned.
+
+<div align="center">
+
+[**📥 Download userscript**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js) · [**📄 TXT source**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.txt) · [**📦 Releases**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases)
+
+</div>
+
+---
+
+## ✨ Features
+
+| | Feature | What it does |
+| :--: | :-- | :-- |
+| 🃏 | **Anki deck export** | Export your own Migaku Memory cards as Anki `.apkg` packages with supported fields, note types and media. |
+| 📚 | **Multi-deck selection** | Search and filter decks by language, select multiple decks, export separately or merge into one package. |
+| 🗂️ | **Custom destination** | Choose the destination Anki deck or a nested deck using `Parent::Child`. |
+| 🔄 | **Incremental exports** | Export new or edited cards only, with a full-export option when needed. |
+| 🧠 | **Review history & scheduling** | Transfer supported review events, due dates and intervals, with an audit report for verification. |
+| 🇯🇵 | **Japanese card fronts** | Automatic mode or selectable sentence/vocabulary and reading/listening fronts. |
+| 🖼️ | **Images & audio** | Include either independently, adjust conversion quality and file size, or choose presets. |
+| ⚡ | **Performance modes** | Battery saver, Balanced, Turbo and Maximum; adaptive parallel retrieval and progress indicators. |
+| 🚀 | **Quick Export** | Hold the main exporter button for half a second to reuse saved deck selections and export settings. |
+| 🏷️ | **Anki tags** | Custom tags plus optional automatic source deck, language, card type and mining-date tags. |
+| 📊 | **Frequency ordering** | Sort newly exported Anki cards and vocabulary from most common to least common. |
+| 📁 | **Frequency dictionary ZIPs** | Import Yomitan/Yomichan frequency ZIPs directly, or use TXT, CSV and TSV. |
+| 📝 | **Vocabulary export** | Export supported vocabulary categories and statuses as TXT, CSV or both. |
+| 📋 | **Wordlist organization** | Language filters, combined/separate categories, deduplicated TXT, ZIP packaging and incremental export history. |
+| 📥 | **Known Words import guide** | Step-by-step instructions for using Migaku's own bulk word-entry feature on mobile and desktop. |
+| 🎨 | **Appearance** | Dark, Light and System themes, responsive layouts and remembered preferences. |
+| 💾 | **Local persistence** | Keep export history, preferences and frequency lists locally when browser storage permits. |
+| ✅ | **Ready notification** | A short notification confirms that UME has successfully loaded. |
+| 🔔 | **Userscript updates** | Standard userscript-manager update metadata points to the latest stable GitHub release. |
+| 💖 | **Donator badge** | Optional signed supporter codes unlock a cosmetic emblem with a thank-you tooltip. |
+
+## 📦 Installation
+
+### Userscript — v1.0.0
+
+The first stable release is a userscript for compatible desktop and mobile browsers. Download it directly below, or find all release assets and checksums on the [Releases page](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest).
+
+1. Install a compatible userscript manager, such as Violentmonkey or Tampermonkey.
+2. Open the [**`.user.js` download**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js) and confirm installation, or copy the [identical TXT source](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.txt) into a new script and save.
+3. Sign in at [study.migaku.com](https://study.migaku.com/) and open Memory.
+4. After the readiness notification, press **Migaku Exporter** above your decks.
+
+Disable older exporter copies to avoid conflicts. Start with a small sample and verify the imported cards before relying on migrated data.
+
+### Browser extensions — coming soon
+
+| Browser | Availability |
+| :-- | :-- |
+| 🟠 Firefox / Firefox for Android | Planned; testing and store approval pending |
+| 🌐 Chrome / compatible Chromium browsers | Planned; testing and store approval pending |
+
+Native extension packages are not distributed in this repository yet.
+
+---
+
+## 🃏 Decks & Anki exports
+
+Select the decks you want, choose a destination, and customize the export to suit your study workflow.
+
+<div align="center">
+
+<img src="docs/screenshots/v1/deck-picker.png" alt="Search and select Migaku Memory decks" width="290">
+<img src="docs/screenshots/v1/card-front.png" alt="Japanese card front settings" width="290">
+<img src="docs/screenshots/v1/media-settings.png" alt="Media quality settings" width="290">
+
+<sub>Deck selection · Japanese card fronts · Media settings</sub>
+
+</div>
+
+### 🇯🇵 Familiar Migaku Japanese Anki cards
+
+UME exports Japanese cards using the official **Migaku Japanese** note type as its foundation, preserving the original field names and familiar card appearance, with UME-specific adjustments for card-front selection and a translation reveal button. Translation content and its original formatting are preserved without an automatically inserted blank line before literal glosses.
+
+The note type is designed to work with the [official Migaku Anki Add-on](https://github.com/migaku-official/Migaku-Anki-Addon) ([AnkiWeb installation](https://ankiweb.net/shared/info/1846879528)), including its desktop note-type customization options. The add-on is optional for basic review. Add-on updates may replace customized templates, and compatibility with every Anki/add-on version has not yet been verified.
+
+<div align="center">
+
+| Sentence · front | Sentence · back |
+| :---: | :---: |
+| <img src="docs/screenshots/anki/sentence-front.png" alt="Sentence reading card front" width="300"> | <img src="docs/screenshots/anki/sentence-back.png" alt="Sentence reading card back" width="300"> |
+| **Vocabulary · front** | **Vocabulary · back** |
+| <img src="docs/screenshots/anki/vocabulary-front.png" alt="Vocabulary reading card front" width="300"> | <img src="docs/screenshots/anki/vocabulary-back.png" alt="Vocabulary reading card back" width="300"> |
+
+</div>
+
+<sub>Browser captures of the actual v1.0.0 bundled Anki template using synthetic Japanese examples, without personal data or media. These are template previews, not live Anki screenshots; rendering and add-on controls may differ by device.</sub>
+
+
+ |
+| Replace with | Leave completely empty | `1` |
+| In | Is Vocabulary Card | Is Audio Card |
+| Treat input as regular expression | Checked | Checked |
+| Selected notes only | Checked | Checked |
+
+The regular expression `^.*<div align="center">
+
+# Ultimate Migaku Exporter
+
+### Your learning data, your choice.
+
+Export your Migaku Memory decks to Anki, take your vocabulary with you, and make the most of your immersion.
+
+![Version](https://img.shields.io/badge/version-1.0.0-ff773b?style=flat-square)
+![Userscript](https://img.shields.io/badge/userscript-v1.0.0-e91650?style=flat-square)
+![Desktop and mobile](https://img.shields.io/badge/desktop%20%26%20mobile-8b5cf6?style=flat-square)
+![Community project](https://img.shields.io/badge/community-project-2ea043?style=flat-square)
+[![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](LICENSE)
+
+[✨ Features](#-features) · [📦 Installation](#-installation) · [📊 Frequency order](#-frequency-order) · [❓ FAQ](#-faq) · [❤️ Support](#-support)
+
+<img src="docs/screenshots/v1/deck-export.png" alt="Ultimate Migaku Exporter deck export interface" width="300">
+<img src="docs/screenshots/v1/wordlists.png" alt="Wordlist exporter with light appearance" width="300">
+
+**Made by Armand3743**
+
+</div>
+
+> **🎉 v1.0.0 is available.** UME is an independent personal project shared with the language-learning community. The userscript has been tested by the maintainer on desktop and mobile. Chrome and Firefox store extensions are planned.
+
+<div align="center">
+
+[**📥 Download userscript**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js) · [**📄 TXT source**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.txt) · [**📦 Releases**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases)
+
+</div>
+
+---
+
+## ✨ Features
+
+| | Feature | What it does |
+| :--: | :-- | :-- |
+| 🃏 | **Anki deck export** | Export your own Migaku Memory cards as Anki `.apkg` packages with supported fields, note types and media. |
+| 📚 | **Multi-deck selection** | Search and filter decks by language, select multiple decks, export separately or merge into one package. |
+| 🗂️ | **Custom destination** | Choose the destination Anki deck or a nested deck using `Parent::Child`. |
+| 🔄 | **Incremental exports** | Export new or edited cards only, with a full-export option when needed. |
+| 🧠 | **Review history & scheduling** | Transfer supported review events, due dates and intervals, with an audit report for verification. |
+| 🇯🇵 | **Japanese card fronts** | Automatic mode or selectable sentence/vocabulary and reading/listening fronts. |
+| 🖼️ | **Images & audio** | Include either independently, adjust conversion quality and file size, or choose presets. |
+| ⚡ | **Performance modes** | Battery saver, Balanced, Turbo and Maximum; adaptive parallel retrieval and progress indicators. |
+| 🚀 | **Quick Export** | Hold the main exporter button for half a second to reuse saved deck selections and export settings. |
+| 🏷️ | **Anki tags** | Custom tags plus optional automatic source deck, language, card type and mining-date tags. |
+| 📊 | **Frequency ordering** | Sort newly exported Anki cards and vocabulary from most common to least common. |
+| 📁 | **Frequency dictionary ZIPs** | Import Yomitan/Yomichan frequency ZIPs directly, or use TXT, CSV and TSV. |
+| 📝 | **Vocabulary export** | Export supported vocabulary categories and statuses as TXT, CSV or both. |
+| 📋 | **Wordlist organization** | Language filters, combined/separate categories, deduplicated TXT, ZIP packaging and incremental export history. |
+| 📥 | **Known Words import guide** | Step-by-step instructions for using Migaku's own bulk word-entry feature on mobile and desktop. |
+| 🎨 | **Appearance** | Dark, Light and System themes, responsive layouts and remembered preferences. |
+| 💾 | **Local persistence** | Keep export history, preferences and frequency lists locally when browser storage permits. |
+| ✅ | **Ready notification** | A short notification confirms that UME has successfully loaded. |
+| 🔔 | **Userscript updates** | Standard userscript-manager update metadata points to the latest stable GitHub release. |
+| 💖 | **Donator badge** | Optional signed supporter codes unlock a cosmetic emblem with a thank-you tooltip. |
+
+## 📦 Installation
+
+### Userscript — v1.0.0
+
+The first stable release is a userscript for compatible desktop and mobile browsers. Download it directly below, or find all release assets and checksums on the [Releases page](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest).
+
+1. Install a compatible userscript manager, such as Violentmonkey or Tampermonkey.
+2. Open the [**`.user.js` download**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js) and confirm installation, or copy the [identical TXT source](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.txt) into a new script and save.
+3. Sign in at [study.migaku.com](https://study.migaku.com/) and open Memory.
+4. After the readiness notification, press **Migaku Exporter** above your decks.
+
+Disable older exporter copies to avoid conflicts. Start with a small sample and verify the imported cards before relying on migrated data.
+
+### Browser extensions — coming soon
+
+| Browser | Availability |
+| :-- | :-- |
+| 🟠 Firefox / Firefox for Android | Planned; testing and store approval pending |
+| 🌐 Chrome / compatible Chromium browsers | Planned; testing and store approval pending |
+
+Native extension packages are not distributed in this repository yet.
+
+---
+
+## 🃏 Decks & Anki exports
+
+Select the decks you want, choose a destination, and customize the export to suit your study workflow.
+
+<div align="center">
+
+<img src="docs/screenshots/v1/deck-picker.png" alt="Search and select Migaku Memory decks" width="290">
+<img src="docs/screenshots/v1/card-front.png" alt="Japanese card front settings" width="290">
+<img src="docs/screenshots/v1/media-settings.png" alt="Media quality settings" width="290">
+
+<sub>Deck selection · Japanese card fronts · Media settings</sub>
+
+</div>
+
+### 🇯🇵 Familiar Migaku Japanese Anki cards
+
+UME exports Japanese cards using the official **Migaku Japanese** note type as its foundation, preserving the original field names and familiar card appearance, with UME-specific adjustments for card-front selection and a translation reveal button. Translation content and its original formatting are preserved without an automatically inserted blank line before literal glosses.
+
+The note type is designed to work with the [official Migaku Anki Add-on](https://github.com/migaku-official/Migaku-Anki-Addon) ([AnkiWeb installation](https://ankiweb.net/shared/info/1846879528)), including its desktop note-type customization options. The add-on is optional for basic review. Add-on updates may replace customized templates, and compatibility with every Anki/add-on version has not yet been verified.
+
+<div align="center">
+
+| Sentence · front | Sentence · back |
+| :---: | :---: |
+| <img src="docs/screenshots/anki/sentence-front.png" alt="Sentence reading card front" width="300"> | <img src="docs/screenshots/anki/sentence-back.png" alt="Sentence reading card back" width="300"> |
+| **Vocabulary · front** | **Vocabulary · back** |
+| <img src="docs/screenshots/anki/vocabulary-front.png" alt="Vocabulary reading card front" width="300"> | <img src="docs/screenshots/anki/vocabulary-back.png" alt="Vocabulary reading card back" width="300"> |
+
+</div>
+
+<sub>Browser captures of the actual v1.0.0 bundled Anki template using synthetic Japanese examples, without personal data or media. These are template previews, not live Anki screenshots; rendering and add-on controls may differ by device.</sub>
+
+
+ matches the entire field, including an empty field. Do not leave the **Find** box empty. Use the same expression for the other card modes, changing the replacement values according to the first table. Leave disabled fields empty, not `0`.
+
+> **Tip:** Back up your collection and try this on a few notes first. Make sure the corresponding Sentence Audio or Word Audio field contains playable audio before switching to listening mode. Edits apply to notes, not individual card instances. Once verified, sync Anki to use your new card fronts on mobile as well.
+
+This guide applies to the UME-customized note template. If another template or an add-on update replaces it, the two fields may behave differently. See [Anki's Find and Replace documentation](https://docs.ankiweb.net/browsing.html#find-and-replace).
 
 ### ⚡ Export the way you want
 
