@@ -14,6 +14,7 @@ The first stable userscript release of UME, an independent personal project shar
 - The main exporter launcher now fills the native deck column on desktop and mobile, without widening on hover. No version-number change.
 
 - Removed the automatic extra blank line before bracketed literal glosses in Japanese card translations. Original translation content and formatting are retained; the reveal button is unchanged.
+- Restored the official Japanese Notes field renderer and removed UME’s plain-text parser bypass. Use Migaku’s native `{...}` raw-text syntax for prose and AI notes. Existing unwrapped prose may require the Notes-only Find and Replace described in the README. Card-front modes, translation reveal, and export behavior are unchanged.
 
 ## Downloads
 - **Ultimate-Migaku-Exporter.user.js** — install with a compatible userscript manager

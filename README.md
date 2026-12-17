@@ -96,9 +96,11 @@ Select the decks you want, choose a destination, and customize the export to sui
 
 ### 🇯🇵 Familiar Migaku Japanese Anki cards
 
-UME exports Japanese cards using the official **Migaku Japanese** note type as its foundation, preserving the original field names and familiar card appearance, with UME-specific adjustments for card-front selection and a translation reveal button. Translation content and its original formatting are preserved without an automatically inserted blank line before literal glosses.
+UME exports Japanese cards using the official **Migaku Japanese** note type as its foundation, preserving the original field names and familiar card appearance, with UME-specific adjustments for card-front selection and a translation reveal button. Translation content and its original formatting are preserved without an automatically inserted blank line before literal glosses. The Notes field uses Migaku’s native Japanese syntax parser.
 
 The note type is designed to work with the [official Migaku Anki Add-on](https://github.com/migaku-official/Migaku-Anki-Addon) ([AnkiWeb installation](https://ankiweb.net/shared/info/1846879528)), including its desktop note-type customization options. The add-on is optional for basic review. Add-on updates may replace customized templates, and compatibility with every Anki/add-on version has not yet been verified.
+
+**Plain-text Notes:** Wrap prose (including AI explanations) in a single pair of curly braces, for example `{勉強する — to study.}`. Migaku treats the contents as literal text, preserving spaces and brackets; the braces are not displayed. Ask your AI prompt to wrap its entire answer this way. For existing plain-text Notes, back up your collection, select the intended notes in Anki's browser, and use Find and Replace on **Notes** only with regular expressions enabled: find `(?s)\A(\s*[^{\s].*)\z`, replace with `{$1}`. Test a few cards first; do not bulk-wrap Notes that intentionally use Migaku's Japanese annotations. UME preserves the source Notes rather than adding braces automatically.
 
 <div align="center">
 

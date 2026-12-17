@@ -20,7 +20,7 @@ fields.update({
     "Definitions": "べんきょう<br>study; learning",
     "Reading": "べんきょう",
     "Example Sentences": "図書館で勉強する。",
-    "Notes": "勉強する — to study",
+    "Notes": "{勉強する — to study [plain text].<br><br>Normal spaces stay intact.}",
 })
 token = re.compile(r"\{\{([#^/]?)([^{}]+)\}\}")
 def render(text, values):
@@ -63,6 +63,12 @@ with sync_playwright() as pw:
             expected = "毎日" if mode == "sentence" or side == "back" else "勉強"
             assert expected in page.locator(".migaku-card").inner_text()
             if side == "back":
+                notes = page.locator(".migaku-card-notes .field")
+                assert notes.is_visible()
+                assert "勉強する — to study [plain text]." in notes.inner_text()
+                assert "Normal spaces stay intact." in notes.inner_text()
+                assert "{" not in notes.inner_text() and "}" not in notes.inner_text()
+                assert notes.locator("ruby, .word").count() == 0
                 translation = page.locator("#migaku-card-translation")
                 original = translation.inner_html()
                 page.locator(".migaku-translation-toggle").click()

@@ -1,4 +1,4 @@
-name: Verify userscript and replace v1.0.0 translation-spacing correction
+name: Verify userscript and publish v1.0.0 Notes compatibility correction
 on:
   push:
     branches: [main]
@@ -8,7 +8,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: v1-translation-spacing
+  group: v1-maintenance
   cancel-in-progress: false
 jobs:
   verify:
@@ -38,7 +38,7 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add docs/screenshots/anki
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh Anki previews without automatic translation gap"
+            git commit -m "Refresh Anki previews for native Notes rendering"
             git push origin HEAD:main
           fi
       - name: Replace authorized v1.0.0 assets and notes
@@ -48,9 +48,9 @@ jobs:
           set -euo pipefail
           test "$(gh api "repos/$GITHUB_REPOSITORY" --jq .private)" = false
           current="$(gh api "repos/$GITHUB_REPOSITORY/releases/tags/v1.0.0" --jq '.assets[] | select(.name=="Ultimate-Migaku-Exporter.user.js") | .digest')"
-          test "$current" = "sha256:42db709060b8345b4926f90a0dcfdbcbd1e1dd81aa3b4a67280f411802e11f2c" || test "$current" = "sha256:443dede12c932d1c772313e9a759a0a1381ed82c5845e0289325124bbb0306f8"
+          test "$current" = "sha256:443dede12c932d1c772313e9a759a0a1381ed82c5845e0289325124bbb0306f8" || test "$current" = "sha256:84f3fc2cccfe979d1fc12c72d3e2c2e09ba5801baa56dcd82e337874a441f7bd"
           test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/heads/main" --jq .object.sha)" = "$(git rev-parse HEAD)"
-          if [ "$current" != "sha256:443dede12c932d1c772313e9a759a0a1381ed82c5845e0289325124bbb0306f8" ]; then
+          if [ "$current" != "sha256:84f3fc2cccfe979d1fc12c72d3e2c2e09ba5801baa56dcd82e337874a441f7bd" ]; then
             gh release upload v1.0.0 builds/Ultimate-Migaku-Exporter.user.js builds/Ultimate-Migaku-Exporter.txt builds/SHA256SUMS.txt --clobber
           fi
           mkdir published
