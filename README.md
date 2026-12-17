@@ -6,8 +6,8 @@
 
 Export your Migaku Memory decks to Anki, take your vocabulary with you, and make the most of your immersion.
 
-![Version](https://img.shields.io/badge/version-1.0.0-ff773b?style=flat-square)
-![Userscript](https://img.shields.io/badge/userscript-v1.0.0-e91650?style=flat-square)
+![Version](https://img.shields.io/badge/version-1.1.0-ff773b?style=flat-square)
+![Userscript](https://img.shields.io/badge/userscript-v1.1.0-e91650?style=flat-square)
 ![Desktop and mobile](https://img.shields.io/badge/desktop%20%26%20mobile-8b5cf6?style=flat-square)
 ![Community project](https://img.shields.io/badge/community-project-2ea043?style=flat-square)
 [![License](https://img.shields.io/badge/license-GPL--3.0-blue?style=flat-square)](LICENSE)
@@ -21,7 +21,7 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 
 </div>
 
-> **🎉 v1.0.0 is available.** UME is an independent personal project shared with the language-learning community. The userscript has been tested by the maintainer on desktop and mobile. Chrome and Firefox store extensions are planned.
+> **🎉 v1.1.0 is available.** This compatibility update delivers the corrected native Migaku Notes renderer to existing users through the userscript version bump. UME is an independent personal project shared with the language-learning community. The userscript has been tested by the maintainer on desktop and mobile. Chrome and Firefox store extensions are planned.
 
 <div align="center">
 
@@ -58,9 +58,9 @@ Export your Migaku Memory decks to Anki, take your vocabulary with you, and make
 
 ## 📦 Installation
 
-### Userscript — v1.0.0
+### Userscript — v1.1.0
 
-The first stable release is a userscript for compatible desktop and mobile browsers. Download it directly below, or find all release assets and checksums on the [Releases page](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest).
+The stable release is a userscript for compatible desktop and mobile browsers. Download it directly below, or find all release assets and checksums on the [Releases page](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest).
 
 1. Install a compatible userscript manager, such as Violentmonkey or Tampermonkey.
 2. Open the [**`.user.js` download**](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.user.js) and confirm installation, or copy the [identical TXT source](https://github.com/Armand3743/Ultimate-Migaku-Exporter/releases/latest/download/Ultimate-Migaku-Exporter.txt) into a new script and save.

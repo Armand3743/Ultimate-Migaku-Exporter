@@ -1897,7 +1897,7 @@ const WordlistExporter = {
         </section>
         <div id="mgkWordStatus" class="mgk-status" role="status" aria-live="polite">Ready</div>
       </div>
-      <footer class="mgk-ship-footer"><div class="mgk-version" aria-label="Version 1.0.0">v1.0.0</div><div class="mgk-footer-buttons"><button id="mgkWordDownload" class="mgk-button" type="button" disabled>Export wordlists</button></div></footer>`;
+      <footer class="mgk-ship-footer"><div class="mgk-version" aria-label="Version 1.1.0">v1.1.0</div><div class="mgk-footer-buttons"><button id="mgkWordDownload" class="mgk-button" type="button" disabled>Export wordlists</button></div></footer>`;
     modal.appendChild(panel);
     let saved={}; try{saved=Storage.loadSettings().wordlistPreferences||{};}catch(_){}
     const selected=new Set(Array.isArray(saved.categories)?saved.categories:['KNOWN']);
@@ -2026,7 +2026,7 @@ const ImportGuide = {
     <section class="mgk-section" id="umeGuideMobile"><h4>📱 Mobile app</h4><ol><li>Copy your vocabulary as plain text, one word per line or comma-separated.</li><li>Open the official Migaku app and select the target language.</li><li>Open the Word Browser (the vocabulary / known-word view).</li><li>Find the "Manually enter words" option under the More options icon (three dots).</li><li>Paste the words, review the list and confirm in Migaku.</li></ol><div class="mgk-help">If a large list fails, try smaller batches. Menu labels may differ by app version.</div></section>
     <section class="mgk-section" id="umeGuideDesktop" hidden><h4>💻 Desktop</h4><ol><li>Copy your vocabulary as plain text, one word per line or comma-separated.</li><li>Open the official Migaku browser extension and select the target language.</li><li>Open the Word Browser (the vocabulary / known-word view).</li><li>Find the "Manually enter words" option under the More options icon (three dots).</li><li>Paste the words, review the list and confirm in Migaku.</li></ol><div class="mgk-help">If a large list fails, try smaller batches. Menu labels may differ by browser extension version.</div></section>
     <section class="mgk-section"><h4>More information</h4><div class="mgk-help">For other statuses and Anki deck imports, use Migaku's own supported controls. This tool prepares exports only; use Migaku itself to change word statuses.</div><a class="mgk-button mgk-secondary mgk-imp-link" target="_blank" rel="noopener noreferrer" href="https://migaku.com/blog/changelog">Official Migaku help and changelog</a></section></div>
-    <footer class="mgk-ship-footer"><div class="mgk-version">v1.0.0</div><div class="mgk-footer-buttons"><button type="button" class="mgk-button" id="umeGuideBack">Back to exports</button></div></footer>`;
+    <footer class="mgk-ship-footer"><div class="mgk-version">v1.1.0</div><div class="mgk-footer-buttons"><button type="button" class="mgk-button" id="umeGuideBack">Back to exports</button></div></footer>`;
     modal.append(panel);
     const select=panel.querySelector('#umeGuideDevice');
     select.value=/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent)||window.matchMedia('(max-width: 700px)').matches?'mobile':'desktop';
@@ -2666,7 +2666,7 @@ const UI = {
         <div id="mgkexporterStatusMessage" class="mgk-status" role="status" aria-live="polite">Ready</div>
       </div>
       <footer class="mgk-ship-footer">
-        <div class="mgk-version" aria-label="Version 1.0.0">v1.0.0</div>
+        <div class="mgk-version" aria-label="Version 1.1.0">v1.1.0</div>
         <div class="mgk-footer-buttons"><button id="mgkExportDeckBtn" class="mgk-button" type="button">Export selected decks</button></div>
       </footer>
       </div>

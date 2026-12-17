@@ -4,7 +4,7 @@
 // @match       https://study.migaku.com/*
 // @grant       GM_getResourceURL
 // @run-at      document-idle
-// @version     1.0.0
+// @version     1.1.0
 // @author      Armand3743
 // @description Export Migaku Memory decks to Anki (.apkg) with media and review history, or save wordlists as TXT and CSV.
 // @require     data:application/javascript,%3BglobalThis.setImmediate%3DsetTimeout%3B
